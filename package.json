@@ -1,11 +1,11 @@
 {
   "name": "@altrepo/ffmpeg-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Known-compatible browser ffmpeg.wasm assets with copy and doctor commands.",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "altrepo-ffmpeg": "./bin/altrepo-ffmpeg.js"
+    "altrepo-ffmpeg": "bin/altrepo-ffmpeg.js"
   },
   "exports": {
     ".": "./src/index.js",
