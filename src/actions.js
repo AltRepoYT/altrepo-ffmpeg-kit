@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, statSync, copyFileSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, join, resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { getAssetDir, getManifest } from "./index.js";
 
 export function copyBundle(targetDir, options = {}) {
@@ -20,9 +21,21 @@ export function copyBundle(targetDir, options = {}) {
     copyFileSync(source, target);
   }
 
+  let typesCopied = false;
+  if (options.types && bundle === "legacy-0.11") {
+    const srcDir = dirname(fileURLToPath(import.meta.url));
+    const typesSource = join(srcDir, "ffmpeg-legacy.d.ts");
+    const typesTarget = join(absoluteTarget, "ffmpeg-legacy.d.ts");
+    if (!existsSync(typesTarget) || force) {
+      copyFileSync(typesSource, typesTarget);
+      typesCopied = true;
+    }
+  }
+
   return {
     targetDir: absoluteTarget,
     manifest,
+    typesCopied,
     files: manifest.requiredFiles.map((file) => file.name)
   };
 }

@@ -30,15 +30,36 @@ npm install @altrepo/ffmpeg-kit
 npx altrepo-ffmpeg init public/vendor/ffmpeg
 ```
 
-Use `--force` to replace existing files.
+Options:
+- `--bundle modern-0.12-mt` (Multi-threaded v0.12, fastest but requires COOP/COEP headers)
+- `--bundle modern-0.12-st` (Single-threaded v0.12, works everywhere)
+- `--bundle legacy-0.11` (Default)
+- `--force` to replace existing files.
+- `--types` to also copy a TypeScript definition file (`ffmpeg-legacy.d.ts`) when using the legacy bundle.
 
 ## Check Assets
 
 ```bash
-npx altrepo-ffmpeg doctor public/vendor/ffmpeg
+npx altrepo-ffmpeg doctor public/vendor/ffmpeg [--bundle modern-0.12-mt]
 ```
 
 The doctor command checks that required files exist, are plausible sizes, and that the wrapper/core expose the expected symbols.
+
+## Local Development Server
+
+Testing multi-threaded `ffmpeg.wasm` requires strict `Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy` headers. You can spin up a local server that automatically injects these headers:
+
+```bash
+npx altrepo-ffmpeg serve public/ --port 8080
+```
+
+## Bundler Configuration
+
+If your bundler (like Vite or Webpack) is trying to bundle the `ffmpeg` files and breaking them, you can view config snippets to exclude them:
+
+```bash
+npx altrepo-ffmpeg config vite
+```
 
 ## Plain HTML
 
