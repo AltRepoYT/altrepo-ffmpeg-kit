@@ -2,6 +2,10 @@
 
 Known-compatible browser `ffmpeg.wasm` assets with a small CLI for copying and checking them.
 
+Test the package idea in the [MP4 to MP3 Converter web version](https://altrepo.net/convert/mp4-to-mp3/).
+
+Repository: [AltRepoYT/altrepo-ffmpeg-kit](https://github.com/AltRepoYT/altrepo-ffmpeg-kit)
+
 This package starts with the legacy browser API because many static apps still expect:
 
 ```js
