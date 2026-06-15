@@ -1,0 +1,36 @@
+{
+  "name": "@altrepo/ffmpeg-kit",
+  "version": "0.1.0",
+  "description": "Known-compatible browser ffmpeg.wasm assets with copy and doctor commands.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "altrepo-ffmpeg": "./bin/altrepo-ffmpeg.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./manifest": "./src/manifest.js",
+    "./assets/legacy-0.11/*": "./assets/legacy-0.11/*"
+  },
+  "files": [
+    "assets",
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/run-tests.js"
+  },
+  "keywords": [
+    "ffmpeg",
+    "ffmpeg.wasm",
+    "wasm",
+    "browser",
+    "video",
+    "audio"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
